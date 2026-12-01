@@ -11,7 +11,8 @@ import { Platform } from 'react-native';
  * - Las claves de SecureStore solo admiten letras, números, `.`, `-` y `_`; la clave de Supabase ya lo cumple.
  * - Si quedó una sesión guardada en AsyncStorage (versiones anteriores), se pasa al llavero y se borra de allí,
  *   para no cerrar la sesión de quien ya la tenía abierta ni dejar el texto sin cifrar.
- * - En la web, SecureStore no existe: se usa AsyncStorage (localStorage del navegador).
+ * - En la web, SecureStore no existe: se usa AsyncStorage (localStorage del navegador). Si no hay `window` (el servidor de
+ *   desarrollo de Expo renderiza la web en Node), no se guarda ni se lee nada: antes eso tumbaba el proceso de Metro.
  */
 const CARACTERES_POR_TROZO = 1500; // por debajo de 2048 bytes aunque haya acentos (hasta 2 bytes por carácter)
 const OPCIONES: SecureStore.SecureStoreOptions = { keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK };
@@ -58,7 +59,7 @@ async function leerSeguro(clave: string): Promise<string | null> {
 /** Con la forma que espera `auth.storage` de Supabase (getItem / setItem / removeItem asíncronos). */
 export const almacenamientoSeguro = {
   async getItem(clave: string): Promise<string | null> {
-    if (Platform.OS === 'web') return AsyncStorage.getItem(clave);
+    if (Platform.OS === 'web') return typeof window === 'undefined' ? null : AsyncStorage.getItem(clave);
     const guardado = await leerSeguro(clave);
     if (guardado !== null) return guardado;
 
@@ -70,13 +71,13 @@ export const almacenamientoSeguro = {
   },
 
   async setItem(clave: string, valor: string): Promise<void> {
-    if (Platform.OS === 'web') return AsyncStorage.setItem(clave, valor);
+    if (Platform.OS === 'web') return typeof window === 'undefined' ? undefined : AsyncStorage.setItem(clave, valor);
     await guardarSeguro(clave, valor);
     await AsyncStorage.removeItem(clave);
   },
 
   async removeItem(clave: string): Promise<void> {
-    if (Platform.OS === 'web') return AsyncStorage.removeItem(clave);
+    if (Platform.OS === 'web') return typeof window === 'undefined' ? undefined : AsyncStorage.removeItem(clave);
     await borrarSeguro(clave);
     await AsyncStorage.removeItem(clave);
   },
