@@ -1,7 +1,9 @@
 'use client';
 
+import { Lock, Mail } from 'lucide-react';
 import { iniciarSesion, type EstadoFormulario } from '@/lib/actions/auth';
 import { useAccion } from '@/lib/useAccion';
+import { CampoConIcono } from './CampoConIcono';
 
 const estadoInicial: EstadoFormulario = {};
 
@@ -13,37 +15,29 @@ export function LoginForm({ next }: { next: string }) {
     <form {...propsFormulario} className="flex flex-col gap-4">
       <input type="hidden" name="next" value={next} />
 
-      <div className="flex flex-col gap-1">
-        <label htmlFor="email" className="text-sm font-medium text-neutral-700">
-          Correo institucional
-        </label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          required
-          autoComplete="email"
-          placeholder="tunombre@unjbg.edu.pe"
-          className="rounded-lg border border-neutral-300 px-3 py-2 text-sm outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-100"
-        />
-      </div>
+      <CampoConIcono
+        id="email"
+        name="email"
+        type="email"
+        etiqueta="Correo institucional"
+        icono={Mail}
+        required
+        autoComplete="email"
+        placeholder="tunombre@unjbg.edu.pe"
+      />
 
-      <div className="flex flex-col gap-1">
-        <label htmlFor="password" className="text-sm font-medium text-neutral-700">
-          Contraseña
-        </label>
-        <input
-          id="password"
-          name="password"
-          type="password"
-          required
-          autoComplete="current-password"
-          className="rounded-lg border border-neutral-300 px-3 py-2 text-sm outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-100"
-        />
-      </div>
+      <CampoConIcono
+        id="password"
+        name="password"
+        type="password"
+        etiqueta="Contraseña"
+        icono={Lock}
+        required
+        autoComplete="current-password"
+      />
 
       {estado.error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-red-700">
           {estado.error}
         </p>
       )}
@@ -51,7 +45,7 @@ export function LoginForm({ next }: { next: string }) {
       <button
         type="submit"
         disabled={enviando}
-        className="rounded-full bg-primary-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary-700 disabled:opacity-60"
+        className="w-full rounded-xl bg-brand px-4 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-navy disabled:opacity-60"
       >
         {enviando ? 'Ingresando…' : 'Ingresar'}
       </button>

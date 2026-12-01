@@ -100,7 +100,7 @@ export function ImageUploader({
           <div key={url} className="relative h-20 w-20 overflow-hidden rounded-lg border">
             {/* Vista previa simple; para comprobantes (bucket privado) solo mostramos un placeholder */}
             {bucket === 'comprobantes' ? (
-              <div className="flex h-full items-center justify-center bg-neutral-100 text-xs text-neutral-500">
+              <div className="flex h-full items-center justify-center bg-tint text-xs text-mute">
                 Listo ✓
               </div>
             ) : (
@@ -119,13 +119,13 @@ export function ImageUploader({
         ))}
 
         {urls.length < maxFiles && (
-          <label className="flex h-20 w-20 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-neutral-300 text-neutral-400 hover:border-primary-500 hover:text-primary-600">
+          <label className="flex h-20 w-20 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-slate-300 text-mute hover:border-brand hover:text-brand">
             {subiendo ? (
               <Loader2 className="h-5 w-5 animate-spin" />
             ) : (
               <ImagePlus className="h-5 w-5" />
             )}
-            <span className="text-[10px]">Subir</span>
+            <span className="text-xs">Subir</span>
             <input
               type="file"
               accept={TIPOS_IMAGEN_PERMITIDOS.join(',')}

@@ -27,11 +27,11 @@ export function GraficoBarras({
   return (
     <figure>
       <div className="relative">
-        <span className="absolute right-1 top-0 text-xs text-neutral-400">Máx. {maximo}</span>
+        <span className="absolute right-1 top-0 text-xs text-mute">Máx. {maximo}</span>
         <div
           role="img"
           aria-label={descripcion}
-          className="flex h-40 items-end gap-px rounded-xl bg-neutral-50 px-2 pb-2 pt-5"
+          className="flex h-40 items-end gap-px rounded-xl bg-page px-2 pb-2 pt-5"
         >
           {barras.map((barra) => (
             <div key={barra.clave} title={barra.titulo} className="flex h-full min-w-0 flex-1 items-end">
@@ -43,7 +43,7 @@ export function GraficoBarras({
           ))}
         </div>
       </div>
-      <figcaption className="mt-1 flex justify-between text-xs text-neutral-500">
+      <figcaption className="mt-1 flex justify-between text-xs text-mute">
         <span>{etiquetaInicio}</span>
         <span>{etiquetaFin}</span>
       </figcaption>

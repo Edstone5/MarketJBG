@@ -56,21 +56,21 @@ export default function EditarProductoScreen() {
 
   if (producto === undefined) {
     return (
-      <SafeAreaView className="flex-1 items-center justify-center bg-neutral-50">
+      <SafeAreaView className="flex-1 items-center justify-center bg-page">
         <ActivityIndicator />
       </SafeAreaView>
     );
   }
   if (producto === null) {
     return (
-      <SafeAreaView className="flex-1 items-center justify-center bg-neutral-50 px-8">
-        <Text className="text-center text-sm text-neutral-600">No se encontró esta publicación.</Text>
+      <SafeAreaView className="flex-1 items-center justify-center bg-page px-8">
+        <Text className="text-center text-sm text-mute">No se encontró esta publicación.</Text>
       </SafeAreaView>
     );
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-neutral-50">
+    <SafeAreaView className="flex-1 bg-page">
       <ProductoFormulario
         inicial={producto}
         enviando={enviando}

@@ -3,6 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import 'react-native-reanimated';
 import '../global.css';
 
+import { colors } from '@emprende/ui';
 import { AuthProvider } from '@/providers/AuthProvider';
 
 export { ErrorBoundary } from 'expo-router';
@@ -15,7 +16,14 @@ export default function RootLayout() {
   return (
     <AuthProvider>
       <StatusBar style="dark" />
-      <Stack screenOptions={{ headerShown: false }}>
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          headerTintColor: colors.brand,
+          headerTitleStyle: { color: colors.navy, fontWeight: '700' },
+          contentStyle: { backgroundColor: colors.page },
+        }}
+      >
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="producto/[id]" options={{ headerShown: true, title: '' }} />
         <Stack.Screen

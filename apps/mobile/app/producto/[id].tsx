@@ -42,7 +42,7 @@ export default function ProductoScreen() {
   if (!producto) {
     return (
       <SafeAreaView className="flex-1 items-center justify-center bg-white">
-        <Text className="px-8 text-center text-neutral-500">
+        <Text className="px-8 text-center text-mute">
           {noDisponible ? 'Este producto ya no está disponible.' : 'Cargando…'}
         </Text>
       </SafeAreaView>
@@ -71,9 +71,9 @@ export default function ProductoScreen() {
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-white">
+    <SafeAreaView className="flex-1 bg-page">
       <ScrollView>
-        <View className="aspect-square w-full bg-neutral-100">
+        <View className="aspect-square w-full bg-tint">
           {producto.imagenes[0] && (
             <Image
               source={{ uri: producto.imagenes[0] }}
@@ -84,16 +84,16 @@ export default function ProductoScreen() {
         </View>
 
         <View className="gap-3 p-4">
-          <Text className="text-2xl font-bold text-neutral-900">{producto.nombre}</Text>
-          <Text className="text-3xl font-bold text-primary-700">
+          <Text className="text-2xl font-extrabold text-navy">{producto.nombre}</Text>
+          <Text className="text-4xl font-extrabold text-brand">
             {formatoPEN.format(producto.precio)}
           </Text>
-          <Text className="text-neutral-600">{producto.descripcion}</Text>
+          <Text className="leading-6 text-ink">{producto.descripcion}</Text>
 
           {emprendimiento && (
-            <View className="mt-2 flex-row items-center gap-2 rounded-xl border border-neutral-200 p-3">
-              <BadgeCheck size={18} color="#1a5cff" />
-              <Text className="text-sm font-medium text-neutral-900">
+            <View className="mt-2 flex-row items-center gap-2 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
+              <BadgeCheck size={18} color="#1769d2" />
+              <Text className="text-sm font-medium text-ink">
                 {emprendimiento.nombre} · Emprendimiento verificado
               </Text>
             </View>
@@ -102,12 +102,15 @@ export default function ProductoScreen() {
           {emprendimiento && (
             <Pressable
               onPress={contactar}
-              className="mt-2 flex-row items-center justify-center gap-2 rounded-full bg-green-600 px-5 py-3 active:bg-green-700"
+              className="mt-2 flex-row items-center justify-center gap-2 rounded-2xl bg-whatsapp px-5 py-4 active:bg-green-800"
             >
               <MessageCircle size={18} color="#fff" />
-              <Text className="font-semibold text-white">Contactar por WhatsApp</Text>
+              <Text className="text-base font-bold text-white">Contactar por WhatsApp</Text>
             </Pressable>
           )}
+          <Text className="text-xs text-mute">
+            MarketJBG no procesa pagos. Coordina la entrega y el pago directamente con el vendedor.
+          </Text>
         </View>
       </ScrollView>
     </SafeAreaView>

@@ -51,7 +51,7 @@ export function EmprendimientoFormulario({
       <Campo label="WhatsApp de contacto" value={whatsapp} onChangeText={setWhatsapp} />
 
       <View className="gap-1">
-        <Text className="text-sm font-medium text-neutral-700">Categoría</Text>
+        <Text className="text-sm font-medium text-ink">Categoría</Text>
         <ScrollView horizontal showsHorizontalScrollIndicator={false}>
           {CATEGORIAS.map((categoria) => (
             <Text
@@ -60,7 +60,7 @@ export function EmprendimientoFormulario({
               className={`mr-2 rounded-full border px-4 py-1.5 text-sm ${
                 categoriaSlug === categoria.slug
                   ? 'border-primary-600 bg-primary-600 text-white'
-                  : 'border-neutral-300 text-neutral-700'
+                  : 'border-slate-300 text-ink'
               }`}
             >
               {categoria.nombre}
@@ -82,12 +82,12 @@ function Campo(props: {
 }) {
   return (
     <View className="gap-1">
-      <Text className="text-sm font-medium text-neutral-700">{props.label}</Text>
+      <Text className="text-sm font-medium text-ink">{props.label}</Text>
       <TextInput
         value={props.value}
         onChangeText={props.onChangeText}
         multiline={props.multiline}
-        className="rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm text-neutral-900"
+        className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-ink"
         style={props.multiline ? { minHeight: 90, textAlignVertical: 'top' } : undefined}
       />
     </View>

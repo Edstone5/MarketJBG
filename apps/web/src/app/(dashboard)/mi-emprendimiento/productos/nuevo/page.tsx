@@ -1,5 +1,4 @@
 import { redirect } from 'next/navigation';
-import { Navbar } from '@/components/Navbar';
 import { ProductoForm } from '@/components/ProductoForm';
 import { createClient } from '@/lib/supabase/server';
 import { obtenerMiEmprendimiento } from '@emprende/db';
@@ -16,9 +15,8 @@ export default async function NuevoProductoPage() {
 
   return (
     <>
-      <Navbar />
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
-        <h1 className="mb-6 text-2xl font-bold text-neutral-900">Nuevo producto</h1>
+      <main className="w-full max-w-3xl">
+        <h1 className="mb-6 text-2xl font-extrabold text-navy">Nuevo producto</h1>
         <ProductoForm emprendimientoId={emprendimiento.id} />
       </main>
     </>

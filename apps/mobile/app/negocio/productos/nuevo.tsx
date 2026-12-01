@@ -33,7 +33,7 @@ export default function NuevoProductoScreen() {
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-neutral-50">
+    <SafeAreaView className="flex-1 bg-page">
       <ProductoFormulario
         enviando={enviando}
         onEnviar={publicar}

@@ -6,35 +6,30 @@ interface Props {
   onChange: (slug: string | undefined) => void;
 }
 
+function Chip({ etiqueta, activa, onPress }: { etiqueta: string; activa: boolean; onPress: () => void }) {
+  return (
+    <Pressable
+      onPress={onPress}
+      className={`mr-2 rounded-full border px-4 py-2 ${
+        activa ? 'border-brand bg-brand' : 'border-slate-200 bg-white'
+      }`}
+    >
+      <Text className={`text-sm font-semibold ${activa ? 'text-white' : 'text-ink'}`}>{etiqueta}</Text>
+    </Pressable>
+  );
+}
+
 export function CategoryChips({ activa, onChange }: Props) {
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} className="gap-2">
-      <Pressable
-        onPress={() => onChange(undefined)}
-        className={`mr-2 rounded-full border px-4 py-1.5 ${
-          !activa ? 'border-primary-600 bg-primary-600' : 'border-neutral-300'
-        }`}
-      >
-        <Text className={`text-sm font-medium ${!activa ? 'text-white' : 'text-neutral-700'}`}>
-          Todo
-        </Text>
-      </Pressable>
+    <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+      <Chip etiqueta="Todo" activa={!activa} onPress={() => onChange(undefined)} />
       {CATEGORIAS.map((categoria) => (
-        <Pressable
+        <Chip
           key={categoria.slug}
+          etiqueta={categoria.nombre}
+          activa={activa === categoria.slug}
           onPress={() => onChange(categoria.slug)}
-          className={`mr-2 rounded-full border px-4 py-1.5 ${
-            activa === categoria.slug ? 'border-primary-600 bg-primary-600' : 'border-neutral-300'
-          }`}
-        >
-          <Text
-            className={`text-sm font-medium ${
-              activa === categoria.slug ? 'text-white' : 'text-neutral-700'
-            }`}
-          >
-            {categoria.nombre}
-          </Text>
-        </Pressable>
+        />
       ))}
     </ScrollView>
   );

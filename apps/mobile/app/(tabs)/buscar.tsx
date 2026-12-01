@@ -38,15 +38,15 @@ export default function BuscarScreen() {
   }, [query, categoria]);
 
   return (
-    <SafeAreaView className="flex-1 bg-neutral-50">
+    <SafeAreaView className="flex-1 bg-page">
       <View className="gap-3 px-4 pb-2 pt-4">
-        <View className="flex-row items-center gap-2 rounded-full border border-neutral-300 bg-white px-3 py-2.5">
-          <Search size={16} color="#94a3b8" />
+        <View className="flex-row items-center gap-2 rounded-2xl border-2 border-slate-200 bg-white px-4 py-2">
+          <Search size={16} color="#5b6b82" />
           <TextInput
             value={query}
             onChangeText={setQuery}
             placeholder="Busca productos, comida, servicios..."
-            className="flex-1 text-sm text-neutral-900"
+            className="flex-1 text-sm text-ink"
           />
         </View>
         <CategoryChips activa={categoria} onChange={setCategoria} />
@@ -61,7 +61,7 @@ export default function BuscarScreen() {
         renderItem={({ item }) => <ProductCard producto={item} />}
         ListEmptyComponent={
           !cargando ? (
-            <Text className="mt-6 px-4 text-center text-sm text-neutral-500">
+            <Text className="mt-6 px-4 text-center text-sm text-mute">
               {fallo
                 ? 'No pudimos buscar en este momento. Inténtalo de nuevo.'
                 : supabaseConfigurado

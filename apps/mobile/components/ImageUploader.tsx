@@ -94,10 +94,10 @@ export function ImageUploader({
   return (
     <View className="flex-row flex-wrap gap-2">
       {value.map((url) => (
-        <View key={url} className="h-20 w-20 overflow-hidden rounded-lg border border-neutral-200">
+        <View key={url} className="h-20 w-20 overflow-hidden rounded-lg border border-slate-200">
           {bucket === 'comprobantes' ? (
-            <View className="flex-1 items-center justify-center bg-neutral-100">
-              <Text className="text-xs text-neutral-500">Listo ✓</Text>
+            <View className="flex-1 items-center justify-center bg-tint">
+              <Text className="text-xs text-mute">Listo ✓</Text>
             </View>
           ) : (
             <Image source={{ uri: url }} style={{ width: '100%', height: '100%' }} contentFit="cover" />
@@ -115,14 +115,14 @@ export function ImageUploader({
         <Pressable
           onPress={seleccionar}
           disabled={subiendo}
-          className="h-20 w-20 items-center justify-center gap-1 rounded-lg border border-dashed border-neutral-300"
+          className="h-20 w-20 items-center justify-center gap-1 rounded-lg border border-dashed border-slate-300"
         >
           {subiendo ? (
-            <ActivityIndicator size="small" color="#94a3b8" />
+            <ActivityIndicator size="small" color="#5b6b82" />
           ) : (
-            <ImagePlus size={20} color="#94a3b8" />
+            <ImagePlus size={20} color="#5b6b82" />
           )}
-          <Text className="text-[10px] text-neutral-400">Subir</Text>
+          <Text className="text-[10px] text-mute">Subir</Text>
         </Pressable>
       )}
     </View>

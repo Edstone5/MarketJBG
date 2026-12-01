@@ -1,8 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
-import { FlatList, RefreshControl, SafeAreaView, Text, View } from 'react-native';
-import { Sparkles } from 'lucide-react-native';
+import { FlatList, Pressable, RefreshControl, SafeAreaView, Text, View } from 'react-native';
+import { router } from 'expo-router';
+import { ArrowRight, MessageCircle, ShieldCheck, Zap } from 'lucide-react-native';
+import { colors } from '@emprende/ui';
 import { listarProductosCatalogo } from '@emprende/db';
 import { supabase, supabaseConfigurado } from '@/lib/supabase';
+import { Degradado } from '@/components/Degradado';
+import { LogoMarca } from '@/components/LogoMarca';
 import { ProductCard, type ProductoCatalogo } from '@/components/ProductCard';
 
 export default function InicioScreen() {
@@ -35,23 +39,7 @@ export default function InicioScreen() {
   }, [cargar]);
 
   return (
-    <SafeAreaView className="flex-1 bg-neutral-50">
-      <View className="gap-4 px-4 pb-2 pt-4">
-        <View className="rounded-2xl bg-primary-800 p-5">
-          <View className="mb-2 flex-row items-center gap-1.5 self-start rounded-full bg-white/10 px-3 py-1">
-            <Sparkles size={14} color="#fff" />
-            <Text className="text-xs font-medium text-white">Exclusivo comunidad UNJBG</Text>
-          </View>
-          <Text className="text-xl font-bold text-white">
-            El catálogo de emprendimientos de la UNJBG
-          </Text>
-          <Text className="mt-1 text-sm text-primary-100">
-            Compra a estudiantes verificados de tu propia universidad.
-          </Text>
-        </View>
-        <Text className="text-lg font-semibold text-neutral-900">Recién publicado</Text>
-      </View>
-
+    <SafeAreaView className="flex-1 bg-page">
       <FlatList
         data={productos}
         keyExtractor={(item) => item.id}
@@ -60,9 +48,56 @@ export default function InicioScreen() {
         contentContainerStyle={{ gap: 12, paddingBottom: 24 }}
         refreshControl={<RefreshControl refreshing={cargando} onRefresh={cargar} />}
         renderItem={({ item }) => <ProductCard producto={item} />}
+        ListHeaderComponent={
+          <View className="gap-5 pb-1">
+            <View className="flex-row items-center justify-between bg-white px-4 py-3">
+              <LogoMarca />
+              <View className="rounded-full bg-tint px-3 py-1">
+                <Text className="text-xs font-semibold text-brand">UNJBG · Tacna</Text>
+              </View>
+            </View>
+
+            <View className="px-4">
+              <Degradado colores={[colors.navy, colors.brand, colors.brand2]} className="rounded-3xl p-6">
+                <View className="mb-3 flex-row items-center gap-1.5 self-start rounded-full bg-white/15 px-3 py-1">
+                  <Zap size={14} color="#ffffff" />
+                  <Text className="text-xs font-semibold text-white">Hecho por estudiantes de la UNJBG</Text>
+                </View>
+                <Text className="text-3xl font-extrabold leading-9 text-white">
+                  Descubre todo lo que emprenden nuestros estudiantes
+                </Text>
+                <Text className="mt-3 text-base text-white">
+                  Compra, descubre y apoya el talento de la comunidad basadrina.
+                </Text>
+                <Pressable
+                  onPress={() => router.push('/buscar')}
+                  className="mt-5 flex-row items-center justify-center gap-2 self-start rounded-xl bg-warn px-5 py-3 active:bg-accent-400"
+                >
+                  <Text className="text-base font-semibold text-ink">Explorar catálogo</Text>
+                  <ArrowRight size={18} color={colors.ink} />
+                </Pressable>
+                <View className="mt-5 flex-row flex-wrap gap-x-5 gap-y-2">
+                  <View className="flex-row items-center gap-1.5">
+                    <ShieldCheck size={16} color="#ffffff" />
+                    <Text className="text-sm text-white">Vendedores verificados</Text>
+                  </View>
+                  <View className="flex-row items-center gap-1.5">
+                    <MessageCircle size={16} color="#ffffff" />
+                    <Text className="text-sm text-white">Compra por WhatsApp</Text>
+                  </View>
+                </View>
+              </Degradado>
+            </View>
+
+            <View className="px-4">
+              <Text className="text-2xl font-extrabold text-navy">Recién publicado</Text>
+              <Text className="text-sm text-mute">Lo último que emprenden los basadrinos</Text>
+            </View>
+          </View>
+        }
         ListEmptyComponent={
           !cargando ? (
-            <Text className="mt-6 px-4 text-center text-sm text-neutral-500">
+            <Text className="mt-6 px-4 text-center text-sm text-mute">
               {fallo
                 ? 'No pudimos cargar el catálogo. Desliza hacia abajo para reintentar.'
                 : supabaseConfigurado

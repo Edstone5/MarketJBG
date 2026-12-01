@@ -19,7 +19,7 @@ export function ProductoAcciones({
   const error = estadoVisibilidad.error ?? estadoBorrado.error;
 
   const boton =
-    'rounded-full border border-neutral-300 px-3 py-1 text-xs font-medium text-neutral-700 hover:border-primary-500 disabled:opacity-60';
+    'rounded-full border border-slate-300 px-3 py-1 text-xs font-medium text-ink hover:border-primary-500 disabled:opacity-60';
 
   return (
     <div className="flex flex-col items-end gap-1">
@@ -39,11 +39,11 @@ export function ProductoAcciones({
         {confirmando ? (
           <form action={borrar} className="flex items-center gap-2">
             <input type="hidden" name="productoId" value={producto.id} />
-            <span className="text-xs text-neutral-600">¿Eliminar «{producto.nombre}»?</span>
+            <span className="text-xs text-mute">¿Eliminar «{producto.nombre}»?</span>
             <button
               type="submit"
               disabled={borrando}
-              className="rounded-full bg-red-600 px-3 py-1 text-xs font-semibold text-white hover:bg-red-700 disabled:opacity-60"
+              className="rounded-lg bg-red-600 px-3 py-1 text-xs font-semibold text-white hover:bg-red-700 disabled:opacity-60"
             >
               {borrando ? 'Eliminando…' : 'Sí, eliminar'}
             </button>
@@ -55,7 +55,7 @@ export function ProductoAcciones({
           <button
             type="button"
             onClick={() => setConfirmando(true)}
-            className="rounded-full border border-red-200 px-3 py-1 text-xs font-medium text-red-700 hover:bg-red-50"
+            className="rounded-lg border border-red-200 px-3 py-1 text-xs font-medium text-red-700 hover:bg-red-50"
           >
             Eliminar
           </button>

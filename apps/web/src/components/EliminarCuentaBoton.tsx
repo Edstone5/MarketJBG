@@ -51,7 +51,7 @@ export function EliminarCuentaBoton() {
           setConfirmando(true);
           setError(null);
         }}
-        className="rounded-full border border-red-300 px-4 py-2 text-sm font-semibold text-red-700 hover:bg-red-50"
+        className="rounded-xl border border-red-300 px-4 py-2.5 text-sm font-semibold text-red-700 hover:bg-red-50"
       >
         Eliminar mi cuenta
       </button>
@@ -95,7 +95,7 @@ export function EliminarCuentaBoton() {
         <button
           type="submit"
           disabled={eliminando || password.length === 0}
-          className="rounded-full bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60"
+          className="rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60"
         >
           {eliminando ? 'Eliminando…' : 'Sí, eliminar definitivamente'}
         </button>
@@ -107,7 +107,7 @@ export function EliminarCuentaBoton() {
             setError(null);
           }}
           disabled={eliminando}
-          className="rounded-full border border-neutral-300 px-4 py-2 text-sm font-medium hover:bg-white"
+          className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-brand hover:text-brand"
         >
           Cancelar
         </button>

@@ -50,21 +50,21 @@ export default function EditarPerfilComercialScreen() {
 
   if (negocio === undefined) {
     return (
-      <SafeAreaView className="flex-1 items-center justify-center bg-neutral-50">
+      <SafeAreaView className="flex-1 items-center justify-center bg-page">
         <ActivityIndicator />
       </SafeAreaView>
     );
   }
   if (negocio === null) {
     return (
-      <SafeAreaView className="flex-1 items-center justify-center bg-neutral-50 px-8">
-        <Text className="text-center text-sm text-neutral-600">Todavía no creaste tu emprendimiento.</Text>
+      <SafeAreaView className="flex-1 items-center justify-center bg-page px-8">
+        <Text className="text-center text-sm text-mute">Todavía no creaste tu emprendimiento.</Text>
       </SafeAreaView>
     );
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-neutral-50">
+    <SafeAreaView className="flex-1 bg-page">
       <EmprendimientoFormulario
         inicial={negocio}
         enviando={enviando}

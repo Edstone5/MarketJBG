@@ -33,7 +33,7 @@ function Barras({
   const maximo = Math.max(1, ...valores);
   return (
     <View>
-      <View className="h-32 flex-row items-end gap-px rounded-xl bg-neutral-50 px-2 pb-2 pt-4">
+      <View className="h-32 flex-row items-end gap-px rounded-xl bg-page px-2 pb-2 pt-4">
         {valores.map((valor, indice) => (
           <View key={indice} className="h-full flex-1 justify-end">
             <View
@@ -44,9 +44,9 @@ function Barras({
         ))}
       </View>
       <View className="mt-1 flex-row justify-between">
-        <Text className="text-xs text-neutral-500">{etiquetaInicio}</Text>
-        <Text className="text-xs text-neutral-500">Máx. {maximo}</Text>
-        <Text className="text-xs text-neutral-500">{etiquetaFin}</Text>
+        <Text className="text-xs text-mute">{etiquetaInicio}</Text>
+        <Text className="text-xs text-mute">Máx. {maximo}</Text>
+        <Text className="text-xs text-mute">{etiquetaFin}</Text>
       </View>
     </View>
   );
@@ -102,8 +102,8 @@ export default function EstadisticasScreen() {
 
   if (sinNegocio) {
     return (
-      <SafeAreaView className="flex-1 items-center justify-center bg-neutral-50 px-8">
-        <Text className="text-center text-neutral-600">Primero crea tu perfil comercial en la pestaña Vender.</Text>
+      <SafeAreaView className="flex-1 items-center justify-center bg-page px-8">
+        <Text className="text-center text-mute">Primero crea tu perfil comercial en la pestaña Vender.</Text>
       </SafeAreaView>
     );
   }
@@ -112,13 +112,13 @@ export default function EstadisticasScreen() {
   const sinActividad = estadisticas !== null && total === 0 && estadisticas.contactos === 0;
 
   return (
-    <SafeAreaView className="flex-1 bg-neutral-50">
+    <SafeAreaView className="flex-1 bg-page">
       <ScrollView
         contentContainerStyle={{ padding: 16, gap: 16 }}
         refreshControl={<RefreshControl refreshing={cargando} onRefresh={() => cargar(periodo)} />}
       >
         {negocio && (
-          <Text className="text-sm text-neutral-500">
+          <Text className="text-sm text-mute">
             {negocio.nombre}
             {estadisticas && ` · del ${formatearDia(estadisticas.desde)} al ${formatearDia(estadisticas.hasta)}`}
           </Text>
@@ -130,10 +130,10 @@ export default function EstadisticasScreen() {
               key={dias}
               onPress={() => setPeriodo(dias)}
               className={`rounded-full border px-4 py-1.5 ${
-                dias === periodo ? 'border-primary-600 bg-primary-600' : 'border-neutral-300 bg-white'
+                dias === periodo ? 'border-primary-600 bg-primary-600' : 'border-slate-300 bg-white'
               }`}
             >
-              <Text className={`text-sm font-medium ${dias === periodo ? 'text-white' : 'text-neutral-700'}`}>
+              <Text className={`text-sm font-medium ${dias === periodo ? 'text-white' : 'text-ink'}`}>
                 {dias} días
               </Text>
             </Pressable>
@@ -141,7 +141,7 @@ export default function EstadisticasScreen() {
         </View>
 
         {negocio && !negocio.visible && (
-          <View className="rounded-lg border border-amber-200 bg-amber-50 p-3">
+          <View className="rounded-xl border border-amber-200 bg-amber-50 p-3">
             <Text className="text-sm text-amber-800">
               Las visitas solo se cuentan mientras tu emprendimiento es visible en el catálogo (con la
               suscripción vigente).
@@ -152,29 +152,29 @@ export default function EstadisticasScreen() {
         {estadisticas && (
           <>
             <View className="gap-3">
-              <View className="rounded-2xl border border-neutral-100 bg-white p-4">
-                <Text className="text-sm text-neutral-500">Visitas</Text>
-                <Text className="text-3xl font-bold text-neutral-900">{total}</Text>
-                <Text className="text-xs text-neutral-500">
+              <View className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
+                <Text className="text-sm text-mute">Visitas</Text>
+                <Text className="text-3xl font-extrabold text-navy">{total}</Text>
+                <Text className="text-xs text-mute">
                   {estadisticas.visitas_perfil} al perfil · {estadisticas.visitas_productos} a publicaciones
                 </Text>
               </View>
               <View className="flex-row gap-3">
-                <View className="flex-1 rounded-2xl border border-neutral-100 bg-white p-4">
-                  <Text className="text-sm text-neutral-500">Clics en WhatsApp</Text>
-                  <Text className="text-3xl font-bold text-neutral-900">{estadisticas.contactos}</Text>
-                  <Text className="text-xs text-neutral-500">
+                <View className="flex-1 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
+                  <Text className="text-sm text-mute">Clics en WhatsApp</Text>
+                  <Text className="text-3xl font-extrabold text-navy">{estadisticas.contactos}</Text>
+                  <Text className="text-xs text-mute">
                     {estadisticas.visitas_productos > 0
                       ? `${tasaDeContacto(estadisticas)} % de las visitas a publicaciones`
                       : 'Sin visitas a publicaciones'}
                   </Text>
                 </View>
-                <View className="flex-1 rounded-2xl border border-neutral-100 bg-white p-4">
-                  <Text className="text-sm text-neutral-500">Hora pico</Text>
-                  <Text className="text-3xl font-bold text-neutral-900">
+                <View className="flex-1 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
+                  <Text className="text-sm text-mute">Hora pico</Text>
+                  <Text className="text-3xl font-extrabold text-navy">
                     {estadisticas.hora_pico === null ? '—' : etiquetaHora(estadisticas.hora_pico).split(' – ')[0]}
                   </Text>
-                  <Text className="text-xs text-neutral-500">
+                  <Text className="text-xs text-mute">
                     {estadisticas.hora_pico === null ? 'Aún sin visitas' : `${etiquetaHora(estadisticas.hora_pico)} (Perú)`}
                   </Text>
                 </View>
@@ -182,16 +182,16 @@ export default function EstadisticasScreen() {
             </View>
 
             {sinActividad ? (
-              <View className="rounded-xl border border-dashed border-neutral-300 p-6">
-                <Text className="text-center text-sm text-neutral-500">
+              <View className="rounded-2xl border border-dashed border-slate-300 bg-white p-6">
+                <Text className="text-center text-sm text-mute">
                   Todavía no hay visitas en este periodo. Cuando alguien abra tu perfil o una de tus publicaciones, o
                   toque «Contactar por WhatsApp», lo verás aquí.
                 </Text>
               </View>
             ) : (
               <>
-                <View className="gap-2 rounded-2xl border border-neutral-100 bg-white p-4">
-                  <Text className="text-base font-semibold text-neutral-900">Visitas por día</Text>
+                <View className="gap-2 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
+                  <Text className="text-base font-semibold text-ink">Visitas por día</Text>
                   <Barras
                     valores={estadisticas.por_dia.map((dia) => dia.visitas)}
                     etiquetaInicio={formatearDia(estadisticas.desde)}
@@ -199,8 +199,8 @@ export default function EstadisticasScreen() {
                   />
                 </View>
 
-                <View className="gap-2 rounded-2xl border border-neutral-100 bg-white p-4">
-                  <Text className="text-base font-semibold text-neutral-900">Visitas por hora del día</Text>
+                <View className="gap-2 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
+                  <Text className="text-base font-semibold text-ink">Visitas por hora del día</Text>
                   <Barras
                     valores={estadisticas.por_hora.map((hora) => hora.visitas)}
                     destacada={estadisticas.hora_pico}
@@ -209,28 +209,28 @@ export default function EstadisticasScreen() {
                   />
                 </View>
 
-                <View className="gap-2 rounded-2xl border border-neutral-100 bg-white p-4">
-                  <Text className="text-base font-semibold text-neutral-900">Publicaciones más vistas</Text>
+                <View className="gap-2 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
+                  <Text className="text-base font-semibold text-ink">Publicaciones más vistas</Text>
                   {estadisticas.productos.length > 0 ? (
                     estadisticas.productos.map((producto, indice) => (
                       <View key={producto.producto_id} className="flex-row items-center justify-between gap-2">
-                        <Text className="flex-1 text-sm text-neutral-900">
+                        <Text className="flex-1 text-sm text-ink">
                           {indice + 1}. {producto.nombre}
                         </Text>
-                        <Text className="text-xs text-neutral-500">
+                        <Text className="text-xs text-mute">
                           {producto.visitas} visitas · {producto.contactos} clics
                         </Text>
                       </View>
                     ))
                   ) : (
-                    <Text className="text-sm text-neutral-500">Todavía nadie abrió tus publicaciones en este periodo.</Text>
+                    <Text className="text-sm text-mute">Todavía nadie abrió tus publicaciones en este periodo.</Text>
                   )}
                 </View>
               </>
             )}
 
             <Button texto="Compartir reporte" onPress={compartir} />
-            <Text className="text-xs text-neutral-500">
+            <Text className="text-xs text-mute">
               No se cuentan tus propias visitas. Si la misma persona vuelve a abrir lo mismo antes de 30 minutos, cuenta
               una sola vez.
             </Text>

@@ -1,36 +1,52 @@
 @import 'tailwindcss';
 
+/*
+ * Paleta de MarketJBG, tomada del diseño de Figma Make «Marketplace Universitario MarketJBG»
+ * (ver packages/ui/src/theme.ts, que guarda los mismos valores para la app móvil).
+ * Ajustes de accesibilidad respecto al diseño: `mute` #718096 → #5b6b82, `ok` #16a36a → #0f7a4f y
+ * los botones ámbar llevan texto navy (blanco sobre ámbar no llega a 4,5:1).
+ */
 :root {
-  --background: #faf9ff;
-  --foreground: #1e1533;
+  --background: #f5f8fc;
+  --foreground: #172b4d;
 
-  /* Paleta violeta + coral estilo delivery (placeholder, ver packages/ui/src/theme.ts) */
-  --color-primary-50: #f5f2ff;
-  --color-primary-100: #ebe3ff;
-  --color-primary-200: #d3c2ff;
-  --color-primary-300: #b494ff;
-  --color-primary-400: #9563ff;
-  --color-primary-500: #7c3aed;
-  --color-primary-600: #6624d1;
-  --color-primary-700: #521cad;
-  --color-primary-800: #3f1687;
-  --color-primary-900: #2c0f61;
+  --color-primary-50: #eaf3ff;
+  --color-primary-100: #d3e6fd;
+  --color-primary-200: #a8cdfa;
+  --color-primary-300: #70aef6;
+  --color-primary-400: #42a5f5;
+  --color-primary-500: #2585e8;
+  --color-primary-600: #1769d2;
+  --color-primary-700: #1256ad;
+  --color-primary-800: #123b70;
+  --color-primary-900: #0c2a52;
 
-  --color-accent-50: #fff4ed;
-  --color-accent-100: #ffe4d1;
-  --color-accent-200: #ffc7a3;
-  --color-accent-300: #ffa16a;
-  --color-accent-400: #ff7a33;
-  --color-accent-500: #f9600d;
-  --color-accent-600: #d44a04;
-  --color-accent-700: #a83a03;
+  --color-accent-50: #fffbeb;
+  --color-accent-100: #fef3c7;
+  --color-accent-200: #fde68a;
+  --color-accent-300: #fcd34d;
+  --color-accent-400: #fbbf24;
+  --color-accent-500: #f59e0b;
+  --color-accent-600: #d97706;
+  --color-accent-700: #b45309;
+
+  --color-navy: #123b70;
+  --color-brand: #1769d2;
+  --color-brand2: #2585e8;
+  --color-sky: #42a5f5;
+  --color-tint: #eaf3ff;
+  --color-page: #f5f8fc;
+  --color-ink: #172b4d;
+  --color-mute: #5b6b82;
+  --color-ok: #0f7a4f;
+  --color-warn: #f59e0b;
+  --color-whatsapp: #15803d;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
 
   --color-primary-50: var(--color-primary-50);
   --color-primary-100: var(--color-primary-100);
@@ -51,6 +67,18 @@
   --color-accent-500: var(--color-accent-500);
   --color-accent-600: var(--color-accent-600);
   --color-accent-700: var(--color-accent-700);
+
+  --color-navy: var(--color-navy);
+  --color-brand: var(--color-brand);
+  --color-brand2: var(--color-brand2);
+  --color-sky: var(--color-sky);
+  --color-tint: var(--color-tint);
+  --color-page: var(--color-page);
+  --color-ink: var(--color-ink);
+  --color-mute: var(--color-mute);
+  --color-ok: var(--color-ok);
+  --color-warn: var(--color-warn);
+  --color-whatsapp: var(--color-whatsapp);
 }
 
 /*
@@ -64,5 +92,13 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, Arial, Helvetica, sans-serif;
+}
+
+/* Barras de desplazamiento ocultas en las filas que se deslizan (categorías, pestañas del panel). */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

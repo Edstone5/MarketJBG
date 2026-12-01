@@ -1,13 +1,16 @@
 import { Tabs } from 'expo-router';
 import { Home, PlusCircle, Search, User } from 'lucide-react-native';
+import { colors } from '@emprende/ui';
 
 export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: '#1a5cff',
-        tabBarInactiveTintColor: '#94a3b8',
+        tabBarActiveTintColor: colors.brand,
+        tabBarInactiveTintColor: colors.mute,
+        tabBarLabelStyle: { fontSize: 11, fontWeight: '500' },
+        tabBarStyle: { backgroundColor: '#ffffff', borderTopColor: colors.neutral[200] },
       }}
     >
       <Tabs.Screen

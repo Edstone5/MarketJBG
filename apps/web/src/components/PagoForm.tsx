@@ -15,7 +15,7 @@ export function PagoForm({ emprendimientoId }: { emprendimientoId: string }) {
   return (
     <form key={version} {...propsFormulario} className="flex max-w-md flex-col gap-4">
       <div className="flex flex-col gap-1">
-        <label htmlFor="montoReportado" className="text-sm font-medium text-neutral-700">
+        <label htmlFor="montoReportado" className="text-sm font-medium text-ink">
           Monto pagado (S/)
         </label>
         <input
@@ -26,12 +26,12 @@ export function PagoForm({ emprendimientoId }: { emprendimientoId: string }) {
           min="0.10"
           defaultValue={PRECIO_SUSCRIPCION_MENSUAL}
           required
-          className="rounded-lg border border-neutral-300 px-3 py-2 text-sm outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-100"
+          className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-brand focus:ring-4 focus:ring-brand/10"
         />
       </div>
 
       <div className="flex flex-col gap-1">
-        <span className="text-sm font-medium text-neutral-700">Captura del comprobante Yape</span>
+        <span className="text-sm font-medium text-ink">Captura del comprobante Yape</span>
         <ImageUploader bucket="comprobantes" name="comprobanteUrl" maxFiles={1} />
       </div>
 
@@ -49,7 +49,7 @@ export function PagoForm({ emprendimientoId }: { emprendimientoId: string }) {
       <button
         type="submit"
         disabled={enviando}
-        className="rounded-full bg-primary-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary-700 disabled:opacity-60"
+        className="rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-navy disabled:opacity-60"
       >
         {enviando ? 'Enviando…' : 'Reportar pago'}
       </button>

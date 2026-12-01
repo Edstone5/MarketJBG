@@ -19,8 +19,8 @@ export default function PerfilScreen() {
 
   if (!user) {
     return (
-      <SafeAreaView className="flex-1 items-center justify-center gap-4 bg-neutral-50 px-8">
-        <Text className="text-center text-lg font-semibold text-neutral-900">
+      <SafeAreaView className="flex-1 items-center justify-center gap-4 bg-page px-8">
+        <Text className="text-center text-lg font-bold text-navy">
           Ingresa a tu cuenta
         </Text>
         <View className="w-full gap-3">
@@ -71,19 +71,19 @@ export default function PerfilScreen() {
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-neutral-50">
+    <SafeAreaView className="flex-1 bg-page">
       <ScrollView contentContainerStyle={{ padding: 24, gap: 16 }}>
-        <Text className="text-2xl font-bold text-neutral-900">Mi cuenta</Text>
-        <View className="rounded-xl border border-neutral-200 bg-white p-4">
-          <Text className="text-sm text-neutral-500">Correo institucional</Text>
-          <Text className="text-base font-medium text-neutral-900">{user.email}</Text>
+        <Text className="text-2xl font-extrabold text-navy">Mi cuenta</Text>
+        <View className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
+          <Text className="text-sm text-mute">Correo institucional</Text>
+          <Text className="text-base font-medium text-ink">{user.email}</Text>
         </View>
 
         <Button texto="Cerrar sesión" variante="peligro" onPress={() => supabase.auth.signOut()} />
 
         <View className="mt-4 gap-2 rounded-xl border border-red-200 bg-red-50 p-4">
-          <Text className="text-sm font-semibold text-neutral-900">Zona de peligro</Text>
-          <Text className="text-sm text-neutral-600">
+          <Text className="text-sm font-semibold text-ink">Zona de peligro</Text>
+          <Text className="text-sm text-mute">
             Elimina tu cuenta y todos tus datos de forma permanente.
           </Text>
           {!confirmando ? (
@@ -102,7 +102,7 @@ export default function PerfilScreen() {
                 autoCorrect={false}
                 placeholder="Contraseña"
                 editable={!eliminando}
-                className="rounded-lg border border-red-300 bg-white px-3 py-2.5 text-sm text-neutral-900"
+                className="rounded-xl border border-red-300 bg-white px-4 py-3 text-sm text-ink"
               />
               <Button
                 texto={eliminando ? 'Eliminando…' : 'Sí, eliminar definitivamente'}

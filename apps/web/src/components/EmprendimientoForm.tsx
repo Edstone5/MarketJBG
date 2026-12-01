@@ -27,7 +27,7 @@ export function EmprendimientoForm({ emprendimiento }: { emprendimiento?: Empren
   return (
     <form {...propsFormulario} className="flex max-w-lg flex-col gap-4">
       <div className="flex flex-col gap-1">
-        <label htmlFor="nombre" className="text-sm font-medium text-neutral-700">
+        <label htmlFor="nombre" className="text-sm font-medium text-ink">
           Nombre del emprendimiento
         </label>
         <input
@@ -37,12 +37,12 @@ export function EmprendimientoForm({ emprendimiento }: { emprendimiento?: Empren
           required
           minLength={2}
           maxLength={80}
-          className="rounded-lg border border-neutral-300 px-3 py-2 text-sm outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-100"
+          className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-brand focus:ring-4 focus:ring-brand/10"
         />
       </div>
 
       <div className="flex flex-col gap-1">
-        <label htmlFor="descripcion" className="text-sm font-medium text-neutral-700">
+        <label htmlFor="descripcion" className="text-sm font-medium text-ink">
           Descripción
         </label>
         <textarea
@@ -53,12 +53,12 @@ export function EmprendimientoForm({ emprendimiento }: { emprendimiento?: Empren
           minLength={10}
           maxLength={600}
           rows={4}
-          className="rounded-lg border border-neutral-300 px-3 py-2 text-sm outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-100"
+          className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-brand focus:ring-4 focus:ring-brand/10"
         />
       </div>
 
       <div className="flex flex-col gap-1">
-        <label htmlFor="categoriaSlug" className="text-sm font-medium text-neutral-700">
+        <label htmlFor="categoriaSlug" className="text-sm font-medium text-ink">
           Categoría principal
         </label>
         <select
@@ -66,7 +66,7 @@ export function EmprendimientoForm({ emprendimiento }: { emprendimiento?: Empren
           name="categoriaSlug"
           defaultValue={emprendimiento?.categoria_slug}
           required
-          className="rounded-lg border border-neutral-300 px-3 py-2 text-sm outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-100"
+          className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-brand focus:ring-4 focus:ring-brand/10"
         >
           {CATEGORIAS.map((categoria) => (
             <option key={categoria.slug} value={categoria.slug}>
@@ -77,7 +77,7 @@ export function EmprendimientoForm({ emprendimiento }: { emprendimiento?: Empren
       </div>
 
       <div className="flex flex-col gap-1">
-        <label htmlFor="whatsapp" className="text-sm font-medium text-neutral-700">
+        <label htmlFor="whatsapp" className="text-sm font-medium text-ink">
           WhatsApp de contacto
         </label>
         <input
@@ -86,7 +86,7 @@ export function EmprendimientoForm({ emprendimiento }: { emprendimiento?: Empren
           defaultValue={emprendimiento?.whatsapp}
           required
           placeholder="+51 9XXXXXXXX"
-          className="rounded-lg border border-neutral-300 px-3 py-2 text-sm outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-100"
+          className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-brand focus:ring-4 focus:ring-brand/10"
         />
       </div>
 
@@ -100,7 +100,7 @@ export function EmprendimientoForm({ emprendimiento }: { emprendimiento?: Empren
         <button
           type="submit"
           disabled={enviando}
-          className="rounded-full bg-primary-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary-700 disabled:opacity-60"
+          className="rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-navy disabled:opacity-60"
         >
           {editando
             ? enviando
@@ -113,7 +113,7 @@ export function EmprendimientoForm({ emprendimiento }: { emprendimiento?: Empren
         {editando && (
           <Link
             href="/mi-emprendimiento"
-            className="rounded-full border border-neutral-300 px-4 py-2.5 text-sm font-medium hover:border-primary-500"
+            className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-brand hover:text-brand"
           >
             Cancelar
           </Link>

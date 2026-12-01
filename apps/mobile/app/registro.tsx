@@ -36,39 +36,39 @@ export default function RegistroScreen() {
 
   return (
     <SafeAreaView className="flex-1 justify-center gap-4 bg-white px-6">
-      <Text className="text-center text-2xl font-bold text-neutral-900">Crea tu cuenta</Text>
-      <Text className="text-center text-sm text-neutral-500">
+      <Text className="text-center text-2xl font-extrabold text-navy">Crea tu cuenta</Text>
+      <Text className="text-center text-sm text-mute">
         Exclusivo para correos {DOMINIO_INSTITUCIONAL}
       </Text>
 
       <View className="gap-1">
-        <Text className="text-sm font-medium text-neutral-700">Nombre completo</Text>
+        <Text className="text-sm font-medium text-ink">Nombre completo</Text>
         <TextInput
           value={nombreCompleto}
           onChangeText={setNombreCompleto}
-          className="rounded-lg border border-neutral-300 px-3 py-2.5 text-sm"
+          className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-ink"
         />
       </View>
 
       <View className="gap-1">
-        <Text className="text-sm font-medium text-neutral-700">Correo institucional</Text>
+        <Text className="text-sm font-medium text-ink">Correo institucional</Text>
         <TextInput
           value={email}
           onChangeText={setEmail}
           autoCapitalize="none"
           keyboardType="email-address"
           placeholder={`tunombre${DOMINIO_INSTITUCIONAL}`}
-          className="rounded-lg border border-neutral-300 px-3 py-2.5 text-sm"
+          className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-ink"
         />
       </View>
 
       <View className="gap-1">
-        <Text className="text-sm font-medium text-neutral-700">Contraseña</Text>
+        <Text className="text-sm font-medium text-ink">Contraseña</Text>
         <TextInput
           value={password}
           onChangeText={setPassword}
           secureTextEntry
-          className="rounded-lg border border-neutral-300 px-3 py-2.5 text-sm"
+          className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-ink"
         />
       </View>
 

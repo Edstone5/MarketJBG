@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
-import { Navbar } from '@/components/Navbar';
 import { EmprendimientoForm } from '@/components/EmprendimientoForm';
 import { createClient } from '@/lib/supabase/server';
 import { obtenerMiEmprendimiento } from '@emprende/db';
@@ -19,10 +18,9 @@ export default async function EditarEmprendimientoPage() {
 
   return (
     <>
-      <Navbar />
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
-        <h1 className="mb-1 text-2xl font-bold text-neutral-900">Editar mi emprendimiento</h1>
-        <p className="mb-6 text-sm text-neutral-500">
+      <main className="w-full max-w-3xl">
+        <h1 className="mb-1 text-2xl font-extrabold text-navy">Editar mi emprendimiento</h1>
+        <p className="mb-6 text-sm text-mute">
           Estos datos se ven en tu perfil público del catálogo. El estado de tu suscripción no cambia.
         </p>
         <EmprendimientoForm

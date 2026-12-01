@@ -15,7 +15,7 @@ export function ValidarPagoBoton({ pagoId }: { pagoId: string }) {
       <button
         type="submit"
         disabled={validando}
-        className="rounded-full bg-green-600 px-4 py-2 text-sm font-semibold text-white hover:bg-green-700 disabled:opacity-60"
+        className="rounded-xl bg-green-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-green-800 disabled:opacity-60"
       >
         {validando ? 'Validando…' : 'Validar pago'}
       </button>

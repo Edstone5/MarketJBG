@@ -76,18 +76,18 @@ export default function SuscripcionScreen() {
   if (cargando) return null;
 
   return (
-    <SafeAreaView className="flex-1 bg-neutral-50">
+    <SafeAreaView className="flex-1 bg-page">
       <ScrollView contentContainerStyle={{ padding: 16, gap: 16 }}>
-        <Text className="text-2xl font-bold text-neutral-900">Suscripción mensual</Text>
-        <Text className="text-sm text-neutral-500">
+        <Text className="text-2xl font-extrabold text-navy">Suscripción mensual</Text>
+        <Text className="text-sm text-mute">
           Tu emprendimiento aparece en el catálogo público mientras la suscripción esté vigente.
           Paga S/ {PRECIO_SUSCRIPCION_MENSUAL} por Yape y sube el comprobante para que un
           administrador lo valide.
         </Text>
 
-        <View className="rounded-xl border border-neutral-200 bg-white p-4">
-          <Text className="mb-1 text-sm font-semibold text-neutral-900">Estado</Text>
-          <Text className="text-sm text-neutral-700">
+        <View className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
+          <Text className="mb-1 text-sm font-semibold text-ink">Estado</Text>
+          <Text className="text-sm text-ink">
             {estado === 'activo' && `Vigente hasta el ${formatearFecha(activoHasta)}.`}
             {estado === 'pendiente' && 'Aún no tienes una suscripción validada.'}
             {estado === 'vencido' && 'Tu suscripción venció. Reporta un nuevo pago para volver al catálogo.'}
@@ -96,15 +96,15 @@ export default function SuscripcionScreen() {
         </View>
 
         {pagos.length > 0 && (
-          <View className="rounded-xl border border-neutral-200 bg-white p-4">
-            <Text className="mb-2 text-sm font-semibold text-neutral-900">
+          <View className="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
+            <Text className="mb-2 text-sm font-semibold text-ink">
               Historial de pagos
             </Text>
             {pagos.map((pago) => (
               <View key={pago.id} className="flex-row items-center justify-between py-1">
-                <Text className="text-sm text-neutral-700">S/ {pago.monto_reportado}</Text>
-                <Text className="text-sm text-neutral-500">{formatearFecha(pago.creado_en)}</Text>
-                <Text className="text-sm font-medium text-neutral-700">
+                <Text className="text-sm text-ink">S/ {pago.monto_reportado}</Text>
+                <Text className="text-sm text-mute">{formatearFecha(pago.creado_en)}</Text>
+                <Text className="text-sm font-medium text-ink">
                   {ETIQUETAS_ESTADO_PAGO[pago.estado] ?? pago.estado}
                 </Text>
               </View>
@@ -113,17 +113,17 @@ export default function SuscripcionScreen() {
         )}
 
         <View className="gap-1">
-          <Text className="text-sm font-medium text-neutral-700">Monto pagado (S/)</Text>
+          <Text className="text-sm font-medium text-ink">Monto pagado (S/)</Text>
           <TextInput
             value={monto}
             onChangeText={setMonto}
             keyboardType="decimal-pad"
-            className="rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm text-neutral-900"
+            className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-ink"
           />
         </View>
 
         <View className="gap-1">
-          <Text className="text-sm font-medium text-neutral-700">
+          <Text className="text-sm font-medium text-ink">
             Captura del comprobante Yape
           </Text>
           <ImageUploader

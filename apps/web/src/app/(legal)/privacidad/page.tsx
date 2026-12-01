@@ -16,8 +16,8 @@ export default function PrivacidadPage() {
     <>
       <Navbar />
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-10">
-        <h1 className="text-3xl font-bold text-neutral-900">Política de Privacidad</h1>
-        <p className="mt-2 text-sm text-neutral-500">
+        <h1 className="text-3xl font-bold text-ink">Política de Privacidad</h1>
+        <p className="mt-2 text-sm text-mute">
           Última actualización: {ULTIMA_ACTUALIZACION}
         </p>
 
@@ -242,8 +242,8 @@ export default function PrivacidadPage() {
 function Seccion({ titulo, children }: { titulo: string; children: React.ReactNode }) {
   return (
     <section className="mt-8">
-      <h2 className="text-lg font-semibold text-neutral-900">{titulo}</h2>
-      <div className="mt-2 space-y-3 text-sm leading-relaxed text-neutral-600">{children}</div>
+      <h2 className="text-lg font-bold text-navy">{titulo}</h2>
+      <div className="mt-2 space-y-3 text-sm leading-relaxed text-mute">{children}</div>
     </section>
   );
 }

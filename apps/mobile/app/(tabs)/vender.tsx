@@ -30,7 +30,7 @@ const ETIQUETAS_ESTADO: Record<string, { texto: string; clase: string }> = {
   activo: { texto: 'Activo', clase: 'bg-green-100 text-green-700' },
   pendiente: { texto: 'Pendiente de pago', clase: 'bg-amber-100 text-amber-700' },
   vencido: { texto: 'Suscripción vencida', clase: 'bg-red-100 text-red-700' },
-  suspendido: { texto: 'Suspendido', clase: 'bg-neutral-200 text-neutral-700' },
+  suspendido: { texto: 'Suspendido', clase: 'bg-slate-200 text-ink' },
 };
 
 export default function VenderScreen() {
@@ -95,8 +95,8 @@ export default function VenderScreen() {
 
   if (!user) {
     return (
-      <SafeAreaView className="flex-1 items-center justify-center gap-4 bg-neutral-50 px-8">
-        <Text className="text-center text-lg font-semibold text-neutral-900">
+      <SafeAreaView className="flex-1 items-center justify-center gap-4 bg-page px-8">
+        <Text className="text-center text-lg font-bold text-navy">
           Ingresa para publicar tu emprendimiento
         </Text>
         <Button texto="Ingresar" onPress={() => router.push('/login')} />
@@ -108,33 +108,33 @@ export default function VenderScreen() {
     const estadoActual = estadoEfectivo(emprendimiento.estado, emprendimiento.activo_hasta);
     const estado = ETIQUETAS_ESTADO[estadoActual];
     return (
-      <SafeAreaView className="flex-1 bg-neutral-50">
+      <SafeAreaView className="flex-1 bg-page">
         <ScrollView
           contentContainerStyle={{ padding: 16, gap: 16 }}
           refreshControl={<RefreshControl refreshing={cargando} onRefresh={cargar} />}
         >
           <View>
-            <Text className="text-2xl font-bold text-neutral-900">{emprendimiento.nombre}</Text>
+            <Text className="text-2xl font-extrabold text-navy">{emprendimiento.nombre}</Text>
             <Text className={`mt-1 self-start rounded-full px-3 py-0.5 text-xs font-medium ${estado?.clase ?? ''}`}>
               {estado?.texto ?? estadoActual}
             </Text>
             {estadoActual === 'activo' && (
-              <Text className="mt-1 text-xs text-neutral-500">
+              <Text className="mt-1 text-xs text-mute">
                 Suscripción vigente hasta el {formatearFecha(emprendimiento.activo_hasta)}
               </Text>
             )}
           </View>
 
           {estadoActual === 'suspendido' && (
-            <View className="rounded-lg border border-neutral-300 bg-neutral-100 p-3">
-              <Text className="text-sm text-neutral-700">
+            <View className="rounded-xl border border-slate-300 bg-slate-100 p-3">
+              <Text className="text-sm text-ink">
                 Tu emprendimiento está suspendido y no aparece en el catálogo. Escríbenos para revisar
                 tu caso.
               </Text>
             </View>
           )}
           {(estadoActual === 'pendiente' || estadoActual === 'vencido') && (
-            <View className="rounded-lg border border-amber-200 bg-amber-50 p-3">
+            <View className="rounded-xl border border-amber-200 bg-amber-50 p-3">
               <Text className="text-sm text-amber-800">
                 {estadoActual === 'vencido'
                   ? 'Tu suscripción venció y tu emprendimiento ya no aparece en el catálogo público. '
@@ -161,35 +161,35 @@ export default function VenderScreen() {
             </View>
           </View>
 
-          <Text className="text-lg font-semibold text-neutral-900">
+          <Text className="text-lg font-bold text-navy">
             Mis publicaciones ({emprendimiento.productos?.length ?? 0})
           </Text>
           {emprendimiento.productos && emprendimiento.productos.length > 0 ? (
-            <View className="divide-y divide-neutral-200 rounded-xl border border-neutral-200 bg-white">
+            <View className="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
               {emprendimiento.productos.map((producto) => (
                 <View key={producto.id} className="gap-2 p-3">
                   <View className="flex-row items-center justify-between">
                     <View className="flex-1 pr-2">
-                      <Text className="text-sm font-medium text-neutral-900">{producto.nombre}</Text>
-                      <Text className="text-xs text-neutral-500">
+                      <Text className="text-sm font-medium text-ink">{producto.nombre}</Text>
+                      <Text className="text-xs text-mute">
                         {ETIQUETAS_TIPO_PRODUCTO[producto.tipo]}
                         {!producto.disponible && ' · Oculto'}
                       </Text>
                     </View>
-                    <Text className="text-sm text-neutral-500">S/ {producto.precio}</Text>
+                    <Text className="text-sm text-mute">S/ {producto.precio}</Text>
                   </View>
                   <View className="flex-row gap-2">
                     <Pressable
                       onPress={() => router.push(`/negocio/productos/${producto.id}`)}
-                      className="rounded-full border border-neutral-300 px-3 py-1"
+                      className="rounded-full border border-slate-300 px-3 py-1"
                     >
-                      <Text className="text-xs font-medium text-neutral-700">Editar</Text>
+                      <Text className="text-xs font-medium text-ink">Editar</Text>
                     </Pressable>
                     <Pressable
                       onPress={() => cambiarVisibilidad(producto)}
-                      className="rounded-full border border-neutral-300 px-3 py-1"
+                      className="rounded-full border border-slate-300 px-3 py-1"
                     >
-                      <Text className="text-xs font-medium text-neutral-700">
+                      <Text className="text-xs font-medium text-ink">
                         {producto.disponible ? 'Ocultar' : 'Mostrar'}
                       </Text>
                     </Pressable>
@@ -204,9 +204,9 @@ export default function VenderScreen() {
               ))}
             </View>
           ) : (
-            <View className="items-center gap-2 rounded-xl border border-dashed border-neutral-300 p-6">
-              <PlusCircle size={20} color="#94a3b8" />
-              <Text className="text-center text-sm text-neutral-500">
+            <View className="items-center gap-2 rounded-2xl border border-dashed border-slate-300 bg-white p-6">
+              <PlusCircle size={20} color="#5b6b82" />
+              <Text className="text-center text-sm text-mute">
                 Todavía no publicaste productos ni servicios.
               </Text>
             </View>
@@ -241,8 +241,8 @@ function FormularioNuevoEmprendimiento({
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-neutral-50">
-      <Text className="px-4 pt-4 text-2xl font-bold text-neutral-900">Crea tu perfil comercial</Text>
+    <SafeAreaView className="flex-1 bg-page">
+      <Text className="px-4 pt-4 text-2xl font-extrabold text-navy">Crea tu perfil comercial</Text>
       <EmprendimientoFormulario
         enviando={enviando}
         onEnviar={enviar}
