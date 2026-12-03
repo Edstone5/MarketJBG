@@ -56,7 +56,7 @@ export default async function ProductoPage({ params }: PageProps<'/catalogo/[pro
           <span className="line-clamp-1 font-semibold text-ink">{producto.nombre}</span>
         </nav>
 
-        <div className="mt-4 grid gap-8 lg:grid-cols-[1.1fr_1fr]">
+        <div className="mt-4 grid grid-cols-1 gap-8 lg:grid-cols-[1.1fr_1fr]">
           <div className="relative aspect-square overflow-hidden rounded-3xl bg-white shadow-sm">
             {producto.imagenes[0] ? (
               <Image
@@ -93,10 +93,12 @@ export default async function ProductoPage({ params }: PageProps<'/catalogo/[pro
                   )}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="flex items-center gap-1 font-bold text-ink">
-                    <span className="truncate">{emprendimiento.nombre}</span>
-                    <BadgeCheck className="h-4 w-4 shrink-0 text-brand2" aria-hidden />
-                    <span className="text-xs font-semibold text-brand">Verificado</span>
+                  <p className="flex flex-wrap items-center gap-x-2 font-bold text-ink">
+                    <span className="min-w-0 wrap-break-word">{emprendimiento.nombre}</span>
+                    <span className="inline-flex items-center gap-1">
+                      <BadgeCheck className="h-4 w-4 shrink-0 text-brand2" aria-hidden />
+                      <span className="text-xs font-semibold text-brand">Verificado</span>
+                    </span>
                   </p>
                   <p className="text-sm text-mute">Emprendimiento estudiantil UNJBG</p>
                 </div>
