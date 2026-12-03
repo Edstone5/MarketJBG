@@ -1,21 +1,21 @@
 'use client';
 
-import { useActionState } from 'react';
 import { PRECIO_SUSCRIPCION_MENSUAL } from '@emprende/core';
 import { reportarPagoAction } from '@/lib/actions/emprendimiento';
 import { ImageUploader } from '@/components/ImageUploader';
 import type { EstadoFormulario } from '@/lib/actions/auth';
+import { useAccion } from '@/lib/useAccion';
 
 const estadoInicial: EstadoFormulario = {};
 
 export function PagoForm({ emprendimientoId }: { emprendimientoId: string }) {
   const accionConId = reportarPagoAction.bind(null, emprendimientoId);
-  const [estado, accion, enviando] = useActionState(accionConId, estadoInicial);
+  const [estado, propsFormulario, enviando, version] = useAccion(accionConId, estadoInicial);
 
   return (
-    <form action={accion} className="flex max-w-md flex-col gap-4">
+    <form key={version} {...propsFormulario} className="flex max-w-md flex-col gap-4">
       <div className="flex flex-col gap-1">
-        <label htmlFor="montoReportado" className="text-sm font-medium text-neutral-700">
+        <label htmlFor="montoReportado" className="text-sm font-medium text-ink">
           Monto pagado (S/)
         </label>
         <input
@@ -26,21 +26,30 @@ export function PagoForm({ emprendimientoId }: { emprendimientoId: string }) {
           min="0.10"
           defaultValue={PRECIO_SUSCRIPCION_MENSUAL}
           required
-          className="rounded-lg border border-neutral-300 px-3 py-2 text-sm outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-100"
+          className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-brand focus:ring-4 focus:ring-brand/10"
         />
       </div>
 
       <div className="flex flex-col gap-1">
-        <span className="text-sm font-medium text-neutral-700">Captura del comprobante Yape</span>
+        <span className="text-sm font-medium text-ink">Captura del comprobante Yape</span>
         <ImageUploader bucket="comprobantes" name="comprobanteUrl" maxFiles={1} />
       </div>
 
-      {estado.error && <p className="text-sm text-red-600">{estado.error}</p>}
+      {estado.error && (
+        <p role="alert" className="text-sm text-red-600">
+          {estado.error}
+        </p>
+      )}
+      {estado.mensaje && (
+        <p role="status" className="rounded-lg border border-green-200 bg-green-50 p-3 text-sm text-green-800">
+          {estado.mensaje}
+        </p>
+      )}
 
       <button
         type="submit"
         disabled={enviando}
-        className="rounded-full bg-primary-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary-700 disabled:opacity-60"
+        className="rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-navy disabled:opacity-60"
       >
         {enviando ? 'Enviando…' : 'Reportar pago'}
       </button>

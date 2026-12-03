@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Alert, SafeAreaView, Text, TextInput, View } from 'react-native';
 import { Link, router } from 'expo-router';
-import { DOMINIO_INSTITUCIONAL, registroSchema } from '@emprende/core';
+import { DOMINIO_INSTITUCIONAL, mensajeError, primerError, registroSchema } from '@emprende/core';
 import { supabase } from '@/lib/supabase';
 import { Button } from '@/components/Button';
 
@@ -14,7 +14,7 @@ export default function RegistroScreen() {
   async function registrarse() {
     const resultado = registroSchema.safeParse({ nombreCompleto, email, password });
     if (!resultado.success) {
-      Alert.alert('Revisa el formulario', resultado.error.issues[0]?.message);
+      Alert.alert('Revisa el formulario', primerError(resultado.error));
       return;
     }
 
@@ -27,7 +27,7 @@ export default function RegistroScreen() {
     setEnviando(false);
 
     if (error) {
-      Alert.alert('No se pudo crear la cuenta', error.message);
+      Alert.alert('No se pudo crear la cuenta', mensajeError(error, 'Inténtalo de nuevo en unos minutos.'));
       return;
     }
     Alert.alert('Revisa tu correo', 'Te enviamos un enlace para confirmar tu cuenta.');
@@ -36,39 +36,39 @@ export default function RegistroScreen() {
 
   return (
     <SafeAreaView className="flex-1 justify-center gap-4 bg-white px-6">
-      <Text className="text-center text-2xl font-bold text-neutral-900">Crea tu cuenta</Text>
-      <Text className="text-center text-sm text-neutral-500">
+      <Text className="text-center text-2xl font-extrabold text-navy">Crea tu cuenta</Text>
+      <Text className="text-center text-sm text-mute">
         Exclusivo para correos {DOMINIO_INSTITUCIONAL}
       </Text>
 
       <View className="gap-1">
-        <Text className="text-sm font-medium text-neutral-700">Nombre completo</Text>
+        <Text className="text-sm font-medium text-ink">Nombre completo</Text>
         <TextInput
           value={nombreCompleto}
           onChangeText={setNombreCompleto}
-          className="rounded-lg border border-neutral-300 px-3 py-2.5 text-sm"
+          className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-ink"
         />
       </View>
 
       <View className="gap-1">
-        <Text className="text-sm font-medium text-neutral-700">Correo institucional</Text>
+        <Text className="text-sm font-medium text-ink">Correo institucional</Text>
         <TextInput
           value={email}
           onChangeText={setEmail}
           autoCapitalize="none"
           keyboardType="email-address"
           placeholder={`tunombre${DOMINIO_INSTITUCIONAL}`}
-          className="rounded-lg border border-neutral-300 px-3 py-2.5 text-sm"
+          className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-ink"
         />
       </View>
 
       <View className="gap-1">
-        <Text className="text-sm font-medium text-neutral-700">Contraseña</Text>
+        <Text className="text-sm font-medium text-ink">Contraseña</Text>
         <TextInput
           value={password}
           onChangeText={setPassword}
           secureTextEntry
-          className="rounded-lg border border-neutral-300 px-3 py-2.5 text-sm"
+          className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-ink"
         />
       </View>
 

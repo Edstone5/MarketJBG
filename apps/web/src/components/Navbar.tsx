@@ -1,37 +1,81 @@
+import { Suspense } from 'react';
 import Link from 'next/link';
-import { Store, User } from 'lucide-react';
+import { MapPin, Store, User } from 'lucide-react';
+import { createClient } from '@/lib/supabase/server';
+import { Logo } from './Logo';
+import { BarraInferior, NavegacionEscritorio } from './NavLinks';
+import { SearchBar } from './SearchBar';
 
-export function Navbar() {
+interface Sesion {
+  conSesion: boolean;
+  esAdmin: boolean;
+}
+
+/** Lee la sesión; si Supabase no responde, la barra se muestra como visitante en vez de romper la página. */
+async function leerSesion(): Promise<Sesion> {
+  try {
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) return { conSesion: false, esAdmin: false };
+
+    const { data: perfil } = await supabase
+      .from('perfiles')
+      .select('rol')
+      .eq('id', user.id)
+      .maybeSingle();
+    return { conSesion: true, esAdmin: perfil?.rol === 'admin' };
+  } catch {
+    return { conSesion: false, esAdmin: false };
+  }
+}
+
+export async function Navbar() {
+  const sesion = await leerSesion();
+  const { conSesion } = sesion;
+
   return (
-    <header className="sticky top-0 z-40 border-b border-neutral-100 bg-white/95 backdrop-blur">
-      <div className="h-1 w-full bg-gradient-to-r from-primary-600 to-accent-500" />
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
-        <Link href="/" className="flex items-center gap-2 font-bold text-primary-700">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-600 text-white">
-            <Store className="h-5 w-5" aria-hidden />
-          </span>
-          <span>Emprende UNJBG</span>
-        </Link>
+    <>
+      <header className="sticky top-0 z-50 bg-white shadow-sm">
+        <div className="bg-navy text-xs text-white/90">
+          <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5">
+            <span className="flex items-center gap-1.5">
+              <MapPin className="h-3.5 w-3.5" aria-hidden />
+              Hecho por estudiantes de la <b>UNJBG · Tacna</b>
+            </span>
+            <span className="hidden sm:block">
+              Exclusivo para la comunidad basadrina · Ventas coordinadas por WhatsApp
+            </span>
+          </div>
+        </div>
 
-        <nav className="hidden items-center gap-6 text-sm font-medium text-neutral-600 md:flex">
-          <Link href="/catalogo" className="hover:text-primary-700">
-            Catálogo
-          </Link>
-          <Link href="/mi-emprendimiento" className="hover:text-primary-700">
-            Vender
-          </Link>
-        </nav>
-
-        <div className="flex items-center gap-3">
+        <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:gap-4">
+          <Logo />
+          <div className="min-w-0 flex-1">
+            <Suspense fallback={<div className="h-[50px] rounded-2xl border-2 border-slate-200 bg-page" />}>
+              <SearchBar />
+            </Suspense>
+          </div>
           <Link
-            href="/login"
-            className="flex items-center gap-1.5 rounded-full border border-neutral-200 px-4 py-2 text-sm font-medium text-neutral-700 hover:border-primary-400 hover:text-primary-700"
+            href="/mi-emprendimiento"
+            className="hidden shrink-0 items-center gap-2 rounded-xl bg-gradient-to-r from-warn to-orange-500 px-4 py-2.5 text-sm font-bold text-ink shadow-md hover:opacity-90 lg:flex"
           >
-            <User className="h-4 w-4" aria-hidden />
-            Ingresar
+            <Store className="h-[18px] w-[18px]" aria-hidden />
+            Vender en MarketJBG
+          </Link>
+          <Link
+            href={conSesion ? '/mi-cuenta' : '/login'}
+            className="hidden shrink-0 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-brand hover:text-brand md:inline-flex"
+          >
+            <User className="h-[18px] w-[18px]" aria-hidden />
+            {conSesion ? 'Mi cuenta' : 'Iniciar sesión'}
           </Link>
         </div>
-      </div>
-    </header>
+
+        <NavegacionEscritorio {...sesion} />
+      </header>
+      <BarraInferior {...sesion} />
+    </>
   );
 }

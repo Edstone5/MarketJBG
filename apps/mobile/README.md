@@ -1,4 +1,4 @@
-# apps/mobile — Emprende UNJBG (Expo / React Native)
+# apps/mobile — MarketJBG (Expo / React Native)
 
 App móvil del catálogo (Android + iOS). Ver la documentación completa del monorepo en el
 [README de la raíz](../../README.md).
@@ -23,6 +23,16 @@ pnpm dev:mobile
 - ✅ Eliminar cuenta (pestaña Perfil) y enlaces a Política de Privacidad / Términos
 - ✅ Publicación de productos o servicios con fotos desde el celular (`expo-image-picker`)
 - ✅ Pantalla de suscripción / reporte de pago Yape, con historial de pagos
-- 🚧 Notificaciones push (aprobación de pago, nuevo mensaje)
-- 🚧 Editar o desactivar una publicación existente (hoy solo se puede crear; para
-  quitar del catálogo un producto agotado o desactivar la cuenta hay que usar la web)
+- ✅ Editar, ocultar/mostrar y eliminar publicaciones, y editar el perfil comercial
+- ✅ Eliminar cuenta pidiendo la contraseña (la comprueba el servidor de la web)
+- ✅ Estadísticas del negocio (visitas, hora pico, publicaciones más vistas) y «Compartir reporte»;
+  la app cuenta las visitas a las publicaciones y los clics en WhatsApp
+- 🚧 Panel de administración (hoy los pagos se validan solo en la web) y página pública de un
+  emprendimiento
+- 🚧 Notificaciones push (validación de pago, nuevo mensaje)
+- 🚧 Todavía no se ha probado en un teléfono ni en un emulador: solo se comprueba que empaqueta
+
+> Empaquetado: `apps/mobile/metro.config.js` usa la configuración por defecto de Expo. No
+> desactives `resolver.disableHierarchicalLookup` ni fijes `nodeModulesPaths`: con el
+> `node_modules` aislado de pnpm la app deja de empaquetar. Comprobación rápida (no genera
+> instaladores): `pnpm --filter mobile exec expo export --platform android`.

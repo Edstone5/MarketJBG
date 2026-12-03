@@ -1,21 +1,17 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import './globals.css';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+const inter = Inter({
+  variable: '--font-inter',
   subsets: ['latin'],
-});
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
 });
 
 export const metadata: Metadata = {
   title: {
-    default: 'Emprende UNJBG · Catálogo de Emprendimientos Universitarios',
-    template: '%s · Emprende UNJBG',
+    default: 'MarketJBG · Catálogo de Emprendimientos Universitarios',
+    template: '%s · MarketJBG',
   },
   description:
     'Catálogo de emprendimientos de estudiantes de la Universidad Nacional Jorge Basadre Grohmann. Descubre y apoya negocios verificados de tu propia comunidad universitaria.',
@@ -23,12 +19,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html
-      lang="es"
-      data-scroll-behavior="smooth"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="flex min-h-full flex-col bg-neutral-50 text-neutral-900">{children}</body>
+    <html lang="es" data-scroll-behavior="smooth" className={`${inter.variable} h-full antialiased`}>
+      {/* pb-16 en móvil deja sitio a la barra inferior fija (BarraInferior); en escritorio no hay barra. */}
+      <body className="flex min-h-full flex-col bg-page pb-16 text-ink md:pb-0">{children}</body>
     </html>
   );
 }

@@ -4,19 +4,22 @@ interface ButtonProps {
   texto: string;
   onPress: () => void;
   disabled?: boolean;
-  variante?: 'primario' | 'secundario' | 'peligro';
+  variante?: 'primario' | 'secundario' | 'peligro' | 'acento';
 }
 
 const ESTILOS = {
-  primario: 'bg-primary-600 active:bg-primary-700',
-  secundario: 'border border-neutral-300 bg-white active:bg-neutral-50',
+  primario: 'bg-brand active:bg-navy',
+  secundario: 'border border-slate-200 bg-white active:bg-tint',
   peligro: 'bg-danger active:opacity-90',
+  // Ámbar de acento del diseño; el texto va en `ink` porque blanco sobre ámbar no cumple el contraste.
+  acento: 'bg-warn active:bg-accent-400',
 };
 
 const ESTILOS_TEXTO = {
   primario: 'text-white',
-  secundario: 'text-neutral-900',
+  secundario: 'text-ink',
   peligro: 'text-white',
+  acento: 'text-ink',
 };
 
 export function Button({ texto, onPress, disabled, variante = 'primario' }: ButtonProps) {
@@ -24,9 +27,7 @@ export function Button({ texto, onPress, disabled, variante = 'primario' }: Butt
     <Pressable
       onPress={onPress}
       disabled={disabled}
-      className={`items-center rounded-full px-5 py-3 ${ESTILOS[variante]} ${
-        disabled ? 'opacity-60' : ''
-      }`}
+      className={`items-center rounded-xl px-5 py-3.5 ${ESTILOS[variante]} ${disabled ? 'opacity-60' : ''}`}
     >
       <Text className={`text-sm font-semibold ${ESTILOS_TEXTO[variante]}`}>{texto}</Text>
     </Pressable>
