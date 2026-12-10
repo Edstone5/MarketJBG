@@ -55,6 +55,10 @@ export default function LoginScreen() {
         />
       </View>
 
+      <Link href="/recuperar" className="self-end text-sm text-primary-700">
+        ¿Olvidaste tu contraseña?
+      </Link>
+
       <Button texto={enviando ? 'Ingresando…' : 'Ingresar'} onPress={ingresar} disabled={enviando} />
 
       <Link href="/registro" className="text-center text-sm text-primary-700">

@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { Lock, Mail } from 'lucide-react';
 import { iniciarSesion, type EstadoFormulario } from '@/lib/actions/auth';
 import { useAccion } from '@/lib/useAccion';
@@ -35,6 +36,10 @@ export function LoginForm({ next }: { next: string }) {
         required
         autoComplete="current-password"
       />
+
+      <Link href="/recuperar" className="-mt-2 self-end text-sm font-bold text-brand">
+        ¿Olvidaste tu contraseña?
+      </Link>
 
       {estado.error && (
         <p role="alert" className="text-sm text-red-700">

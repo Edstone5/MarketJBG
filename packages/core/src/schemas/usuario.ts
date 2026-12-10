@@ -44,3 +44,19 @@ export const loginSchema = z.object({
 });
 
 export type LoginInput = z.infer<typeof loginSchema>;
+
+/** «Olvidé mi contraseña», paso 1: a qué correo enviar el código. */
+export const recuperarSchema = z.object({
+  email: emailInstitucionalSchema,
+});
+
+/** «Olvidé mi contraseña», paso 2: el código que llegó al correo y la contraseña nueva. */
+export const restablecerSchema = z.object({
+  email: emailInstitucionalSchema,
+  // Se pega a menudo con espacios; el largo lo decide la configuración de Supabase (6 a 10 cifras).
+  codigo: z.preprocess(
+    (valor) => (typeof valor === 'string' ? valor.replace(/\s/g, '') : valor),
+    z.string().regex(/^\d{6,10}$/, 'Escribe el código numérico que te llegó al correo'),
+  ),
+  password: z.string().min(8, 'La contraseña debe tener al menos 8 caracteres'),
+});
