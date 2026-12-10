@@ -20,7 +20,16 @@ export default async function LoginPage({
           role="status"
           className="mb-4 rounded-xl border border-green-200 bg-green-50 p-3 text-sm text-green-800"
         >
-          Te enviamos un correo para confirmar tu cuenta. Ábrelo, confirma y luego ingresa aquí.
+          Revisa tu correo y abre el enlace de confirmación en este mismo navegador. Si ese correo ya tenía
+          una cuenta, no llegará nada: ingresa o usa «¿Olvidaste tu contraseña?».
+        </p>
+      )}
+      {params.restablecida === '1' && (
+        <p
+          role="status"
+          className="mb-4 rounded-xl border border-green-200 bg-green-50 p-3 text-sm text-green-800"
+        >
+          Contraseña actualizada. Ingresa con la nueva.
         </p>
       )}
       {falloConfirmacion && (

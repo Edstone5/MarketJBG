@@ -101,6 +101,8 @@ const REGLAS: [RegExp, string][] = [
   ],
   [/user_already_exists|already registered|already been registered/i, 'Ya existe una cuenta con ese correo. Inicia sesión.'],
   [/weak_password|Password should be at least/i, 'La contraseña es muy débil. Usa al menos 8 caracteres.'],
+  [/otp_expired|Token has expired or is invalid/i, 'El código no es correcto o ya venció. Pide uno nuevo.'],
+  [/same_password|should be different from the old password/i, 'La contraseña nueva debe ser distinta de la anterior.'],
   [/invalid_credentials|Invalid login credentials/i, 'Correo o contraseña incorrectos.'],
   [/email_not_confirmed|Email not confirmed/i, 'Confirma tu correo antes de ingresar: revisa tu bandeja de entrada.'],
   [

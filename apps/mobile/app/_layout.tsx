@@ -51,6 +51,10 @@ export default function RootLayout() {
           name="registro"
           options={{ presentation: 'modal', headerShown: true, title: 'Crear cuenta' }}
         />
+        <Stack.Screen
+          name="recuperar"
+          options={{ presentation: 'modal', headerShown: true, title: 'Recuperar contraseña' }}
+        />
       </Stack>
     </AuthProvider>
   );

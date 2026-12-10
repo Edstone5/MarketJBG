@@ -239,3 +239,30 @@ describe('estadísticas (RF09)', () => {
     assert.ok(!/más vistas/.test(sinVisitas));
   });
 });
+
+describe('olvidé mi contraseña', () => {
+  test('paso 1: solo correos institucionales, en minúsculas', () => {
+    const { recuperarSchema: s } = core;
+    assert.equal(s.parse({ email: 'Ana@UNJBG.edu.pe' }).email, 'ana@unjbg.edu.pe');
+    assert.equal(mensaje(s.safeParse({ email: 'ana@gmail.com' })), 'El correo debe pertenecer al dominio @unjbg.edu.pe');
+  });
+
+  test('paso 2: el código admite espacios al pegarlo y la contraseña pide 8 caracteres', () => {
+    const { restablecerSchema: s } = core;
+    const base = { email: 'ana@unjbg.edu.pe', codigo: ' 123 456 ', password: 'clave-nueva' };
+    assert.equal(s.parse(base).codigo, '123456');
+    assert.equal(mensaje(s.safeParse({ ...base, codigo: '12ab56' })), 'Escribe el código numérico que te llegó al correo');
+    assert.equal(mensaje(s.safeParse({ ...base, password: 'corta' })), 'La contraseña debe tener al menos 8 caracteres');
+  });
+
+  test('errores de Supabase en español', () => {
+    assert.equal(
+      core.mensajeError({ code: 'otp_expired', message: 'Token has expired or is invalid' }),
+      'El código no es correcto o ya venció. Pide uno nuevo.',
+    );
+    assert.equal(
+      core.mensajeError({ code: 'same_password', message: 'New password should be different from the old password.' }),
+      'La contraseña nueva debe ser distinta de la anterior.',
+    );
+  });
+});

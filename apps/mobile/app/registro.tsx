@@ -30,7 +30,10 @@ export default function RegistroScreen() {
       Alert.alert('No se pudo crear la cuenta', mensajeError(error, 'Inténtalo de nuevo en unos minutos.'));
       return;
     }
-    Alert.alert('Revisa tu correo', 'Te enviamos un enlace para confirmar tu cuenta.');
+    Alert.alert(
+      'Revisa tu correo',
+      'Abre el enlace para confirmar tu cuenta. Si ese correo ya tenía una, no llegará nada: ingresa o usa «¿Olvidaste tu contraseña?».',
+    );
     router.back();
   }
 
